@@ -51,4 +51,12 @@ public class UserService {
         dto.setCreatedAt(user.getCreatedAt());
         return dto;
     }
+
+    public void reEncodePassword(String email) {
+        User user = getUserEntityByEmail(email);
+        if (user != null) {
+            user.setPassword(passwordEncoder.encode(user.getPassword()));
+            userRepository.save(user);
+        }
+    }
 }
