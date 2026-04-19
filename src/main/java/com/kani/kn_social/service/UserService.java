@@ -23,8 +23,7 @@ public class UserService {
     }
 
     public User getUserEntityByEmail(String email) {
-        Optional<User> user = userRepository.findByEmail(email);
-        return user.orElse(null);
+        return userRepository.findByEmail(email);
     }
 
     public User saveUser(User user) {

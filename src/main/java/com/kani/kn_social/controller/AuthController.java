@@ -1,10 +1,14 @@
 package com.kani.kn_social.controller;
 
+import com.kani.kn_social.dto.ApiResponse;
 import com.kani.kn_social.dto.AuthRequest;
 import com.kani.kn_social.dto.AuthResponse;
 import com.kani.kn_social.dto.RegisterRequest;
 import com.kani.kn_social.service.AuthService;
 import com.kani.kn_social.service.UserService;
+
+import jakarta.servlet.http.HttpServletRequest;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,15 +24,14 @@ public class AuthController {
     private UserService userService;
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponse> login(@RequestBody AuthRequest request) {
-        System.out.println("Login attempt for email: {}" + request.getEmail());
-        AuthResponse response = authService.login(request.getEmail(), request.getPassword());
+    public ResponseEntity<ApiResponse<AuthResponse>> login(@RequestBody AuthRequest request, HttpServletRequest httpRequest) {
+        ApiResponse<AuthResponse> response = authService.login(request, httpRequest);
         return ResponseEntity.ok(response);
     }
 
     @PostMapping("/register")
-    public ResponseEntity<AuthResponse> register(@RequestBody RegisterRequest request) {
-        AuthResponse response = authService.register(request);
+    public ResponseEntity<ApiResponse<Void>> register(@RequestBody RegisterRequest request) {
+        ApiResponse<Void> response = authService.register(request);
         return ResponseEntity.ok(response);
     }
 
